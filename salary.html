@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كشف المرتب</title>
+
+<style>
+body{
+    font-family: Arial, Tahoma;
+    direction: rtl;
+    background: #f7f7f7;
+    padding: 20px;
+}
+.box{
+    background:#fff;
+    padding:20px;
+    max-width:600px;
+    margin:auto;
+    border:1px solid #ccc;
+}
+input,button{
+    padding:8px;
+    font-size:14px;
+}
+button{
+    cursor:pointer;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+th,td{
+    border:1px solid #000;
+    padding:6px;
+}
+th{
+    background:#eee;
+    width:40%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h3>استعلام كشف المرتب</h3>
+
+    <input id="card" placeholder="رقم البطاقه">
+    <button onclick="loadSalary()">عرض</button>
+
+    <table id="result" style="display:none">
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwuwVtZl6EriNww2IrETO_6uBzSbIqgz0isM8Mqn2718K3CmoSDcP_QPGRWnMqqMo_FIA/exec";
+
+function loadSalary(){
+    const card = document.getElementById("card").value.trim();
+    const table = document.getElementById("result");
+    const body = table.querySelector("tbody");
+
+    body.innerHTML = "";
+    table.style.display = "none";
+
+    if(!card){
+        alert("من فضلك ادخل رقم البطاقه");
+        return;
+    }
+
+    fetch(API_URL + "?card=" + encodeURIComponent(card))
+    .then(r => r.json())
+    .then(data => {
+        if(data.error){
+            alert("رقم البطاقه غير موجود");
+            return;
+        }
+
+        for(let key in data){
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<th>${key}</th><td>${data[key]}</td>`;
+            body.appendChild(tr);
+        }
+
+        table.style.display = "table";
+    })
+    .catch(()=>{
+        alert("خطأ في الاتصال بالسيرفر");
+    });
+}
+</script>
+
+</body>
+</html>
