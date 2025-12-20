@@ -8,8 +8,8 @@
 body{
     font-family: Arial, Tahoma;
     direction: rtl;
-    background: #f7f7f7;
-    padding: 20px;
+    background:#f7f7f7;
+    padding:20px;
 }
 .box{
     background:#fff;
@@ -19,8 +19,10 @@ body{
     border:1px solid #ccc;
 }
 input,button{
+    width:100%;
     padding:8px;
     font-size:14px;
+    margin-bottom:10px;
 }
 button{
     cursor:pointer;
@@ -46,7 +48,8 @@ th{
 <div class="box">
     <h3>استعلام كشف المرتب</h3>
 
-    <input id="card" placeholder="رقم البطاقه">
+    <input id="card" placeholder="رقم البطاقة">
+    <input id="code" type="password" placeholder="الكود السري">
     <button onclick="loadSalary()">عرض</button>
 
     <table id="result" style="display:none">
@@ -60,26 +63,28 @@ const API_URL =
 
 function loadSalary(){
     const card = document.getElementById("card").value.trim();
+    const code = document.getElementById("code").value.trim();
     const table = document.getElementById("result");
     const body = table.querySelector("tbody");
 
     body.innerHTML = "";
     table.style.display = "none";
 
-    if(!card){
-        alert("من فضلك ادخل رقم البطاقه");
+    if(!card || !code){
+        alert("من فضلك ادخل رقم البطاقة والكود");
         return;
     }
 
-    fetch(API_URL + "?card=" + encodeURIComponent(card))
-    .then(r => r.json())
+    fetch(API_URL + "?card=" + encodeURIComponent(card) + "&code=" + encodeURIComponent(code))
+    .then(res => res.json())
     .then(data => {
         if(data.error){
-            alert("رقم البطاقه غير موجود");
+            alert("رقم البطاقة أو الكود غير صحيح");
             return;
         }
 
         for(let key in data){
+            if(key === "الكود") continue; // منع عرض الكود
             const tr = document.createElement("tr");
             tr.innerHTML = `<th>${key}</th><td>${data[key]}</td>`;
             body.appendChild(tr);
