@@ -49,7 +49,7 @@ th{
     <h3>استعلام كشف المرتب</h3>
 
     <input id="card" placeholder="رقم البطاقة">
-    <input id="code" type="password" placeholder="الكود السري">
+    <input id="code" type="password" placeholder="الكود السري الجديد">
     <button onclick="loadSalary()">عرض</button>
 
     <table id="result" style="display:none">
@@ -71,7 +71,7 @@ function loadSalary(){
     table.style.display = "none";
 
     if(!card || !code){
-        alert("من فضلك ادخل رقم البطاقة والكود");
+        alert("من فضلك ادخل رقم البطاقة والكود السري الجديد");
         return;
     }
 
@@ -100,4 +100,5 @@ function loadSalary(){
 
 </body>
 </html>
+
 
